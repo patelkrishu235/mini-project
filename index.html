@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpentWise India</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-50">
+
+    <div class="container">
+        <header>
+            <h1><i data-lucide="wallet"></i> SpentWise</h1>
+            <p class="text-muted">Track every Rupee</p>
+        </header>
+
+        <div class="balance-card">
+            <div class="rupee-bg-icon">
+                <i data-lucide="indian-rupee"></i>
+            </div>
+            <p class="balance-label">Total Balance</p>
+            <h2 id="total-balance" class="balance-amount">₹0.00</h2>
+            
+            <div class="stats-container">
+                <div class="stat-item">
+                    <p>Income</p>
+                    <p id="total-income" class="stat-value text-green">+₹0</p>
+                </div>
+                <div class="stat-item text-right">
+                    <p>Expenses</p>
+                    <p id="total-expense" class="stat-value text-red">-₹0</p>
+                </div>
+            </div>
+        </div>
+
+        <section class="form-section">
+            <h3 style="margin-bottom: 15px;"><i data-lucide="plus-circle" style="color:#10b981"></i> New Transaction</h3>
+            <div class="input-group">
+                <input type="text" id="desc-input" placeholder="What was this for?">
+                <div>
+                    <input type="number" id="amount-input" placeholder="Amount (e.g. -500)">
+                    <p class="hint">💡 Use <b>negative (-)</b> for spending.</p>
+                </div>
+                <button id="add-btn" class="save-btn">Save Transaction</button>
+            </div>
+        </section>
+
+        <section>
+            <div class="history-header">
+                <h3>History</h3>
+                <button onclick="clearAll()" class="clear-btn">Clear All</button>
+            </div>
+            <div id="transaction-list">
+                </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script> </body>
+</html>

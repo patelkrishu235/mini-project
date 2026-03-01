@@ -1,0 +1,231 @@
+/* --- Base Styles & Variables --- */
+:root {
+    --primary: #10b981;
+    --primary-dark: #059669;
+    --bg-gray: #f9fafb;
+    --card-dark: #0f172a;
+    --text-main: #111827;
+    --text-muted: #6b7280;
+    --danger: #ef4444;
+    --success: #22c55e;
+    --white: #ffffff;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-gray);
+    color: var(--text-main);
+    line-height: 1.5;
+    padding: 24px;
+}
+
+/* --- Layout --- */
+.container {
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+header h1 {
+    color: var(--primary-dark);
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+/* --- Balance Card --- */
+.balance-card {
+    background-color: var(--card-dark);
+    border-radius: 24px;
+    padding: 32px;
+    color: var(--white);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+}
+
+.rupee-bg-icon {
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: 16px;
+    opacity: 0.1;
+}
+
+.rupee-bg-icon svg {
+    width: 80px;
+    height: 80px;
+}
+
+.balance-label {
+    color: #94a3b8;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+}
+
+.balance-amount {
+    font-size: 2.25rem;
+    font-weight: 700;
+    margin-top: 4px;
+}
+
+.stats-container {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 32px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    border-radius: 16px;
+    padding: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stat-item p:first-child {
+    font-size: 10px;
+    color: #94a3b8;
+    text-transform: uppercase;
+}
+
+.stat-value {
+    font-size: 1.125rem;
+    font-weight: 700;
+}
+
+.text-green { color: #4ade80; }
+.text-red { color: #f87171; }
+
+/* --- Forms & Inputs --- */
+.form-section {
+    background: var(--white);
+    padding: 24px;
+    border-radius: 24px;
+    border: 1px solid #f3f4f6;
+    margin-bottom: 32px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    background: var(--bg-gray);
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    outline: none;
+    transition: all 0.2s;
+}
+
+input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+}
+
+.hint {
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-top: 8px;
+}
+
+.save-btn {
+    width: 100%;
+    background: var(--primary-dark);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+.save-btn:active { transform: scale(0.98); }
+
+/* --- History List --- */
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.clear-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.clear-btn:hover { color: var(--danger); }
+
+.transaction-item {
+    background: var(--white);
+    padding: 16px;
+    border-radius: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    border: 1px solid #f9fafb;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.item-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.icon-box {
+    padding: 8px;
+    border-radius: 12px;
+}
+
+.bg-red-light { background: #fef2f2; color: var(--danger); }
+.bg-green-light { background: #f0fdf4; color: var(--success); }
+
+.remove-btn {
+    background: none;
+    border: none;
+    font-size: 10px;
+    color: #d1d5db;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.remove-btn:hover { color: var(--danger); }
+
+/* --- Utilities & Animations --- */
+.slide-in {
+    animation: slideIn 0.3s ease-out forwards;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
